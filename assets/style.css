@@ -62,6 +62,9 @@ h3 { font-family: var(--sans); font-weight: 600; font-size: .82rem; text-transfo
      letter-spacing: .08em; margin: 1.8rem 0 .45rem; color: var(--muted); }
 p, li { font-size: 1.06rem; }
 p { margin: 0 0 .85em; }
+/* Doc-body images (e.g. a diagram in a class handout): scale to the content
+   column instead of rendering at native pixel size. */
+.wrap p img { display: block; max-width: 100%; height: auto; margin: 1.3rem auto; }
 blockquote { border-left: 2px solid var(--rule); margin: 1.3rem 0; padding: .15rem 1.1rem;
              color: var(--muted); font-style: italic; }
 /* Teacher-only material (the -teacher edition of an "other" doc): a shaded box. */
