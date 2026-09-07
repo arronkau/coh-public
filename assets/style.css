@@ -100,6 +100,59 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
           font-size: .65rem; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .12em; }
 .backlink { font-family: var(--sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
             margin-bottom: 1.5rem; display: inline-block; text-decoration: none; }
+/* --- Paper forms -----------------------------------------------------------
+   DOCUMENT-SPECIFIC: at present these rules serve exactly one document,
+   docs/policies/application-to-work-with-children.md. They live here rather
+   than inline because this stylesheet is the single source of the brand look
+   and is shared by the web pages and the PDFs. The class names are generic, so
+   a second form can reuse them; if forms never multiply, this block can be
+   lifted back out into that document without affecting anything else.
+
+   Printed forms. Blanks are ruled
+   table cells rather than runs of typed underscores, so they set evenly on the
+   web page and in the PDF and stay aligned whatever the label length. Tables
+   rather than flexbox: WeasyPrint lays tables out reliably for print. Both form
+   tables use `table-layout: fixed` with a <colgroup>, so every blank in a
+   column is the same width no matter how long the label beside it is.
+
+   table.form — label/blank pairs (one or two per row).
+   table.grid — a matrix of blanks under column headings.
+   .lines     — ruled writing lines for a free-text answer. */
+table.form, table.grid { width: 100%; table-layout: fixed; border-collapse: collapse;
+            margin: 1rem 0 1.3rem; }
+table.form td, table.grid td { font-size: 1.06rem; vertical-align: bottom; }
+table.form td.lbl, table.grid td.lbl { font-family: var(--sans); font-size: .7rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+            line-height: 1.3; padding: .9rem .6rem .3rem 0; }
+table.form td.fill { border-bottom: 1px solid var(--ink); padding: .9rem 0 .3rem; height: 1.35rem; }
+/* .grid sets blanks side by side, so the rule goes on an inner <span> and the
+   cell padding supplies the gap between columns; the column percentages still
+   sum to 100%, so nothing overruns the right margin. */
+table.grid td, table.grid th { padding-right: .55rem; }
+table.grid td:last-child, table.grid th:last-child { padding-right: 0; }
+table.grid td.fill { padding-top: .9rem; padding-bottom: .3rem; }
+table.grid td.fill span { display: block; border-bottom: 1px solid var(--ink); height: 1.35rem; }
+table.grid th { font-family: var(--sans); font-size: .7rem; font-weight: 600; text-align: left;
+            text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+            line-height: 1.3; padding-bottom: .3rem; vertical-align: bottom; }
+/* Free-text answers: evenly spaced ruled writing lines. */
+.lines { margin: 1rem 0 1.3rem; }
+.lines span { display: block; border-bottom: 1px solid var(--ink); height: 1.85rem; }
+/* Yes/No screening questions. */
+table.qs { width: 100%; border-collapse: collapse; margin: 1rem 0 1.3rem; }
+table.qs th { font-family: var(--sans); font-size: .7rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .08em; color: var(--muted); padding: 0 .4rem .4rem; }
+table.qs td { font-size: 1.06rem; padding: .5rem .4rem; vertical-align: top;
+            border-top: 1px solid var(--rule); }
+table.qs th.box, table.qs td.box { width: 2.6rem; text-align: center; }
+table.qs td.box span { display: inline-block; width: 1rem; height: 1rem; border: 1px solid var(--ink); }
+/* DOCUMENT-SPECIFIC (generic utility, one caller). Start a new page in the PDF.
+   Used once, before the Application's signature page, so the sheet a signer
+   detaches and returns carries the whole statement they are signing. Inert on
+   screen (an empty div). */
+.page-break { break-before: page; }
+/* Signature block: set apart from the statement it follows. */
+table.form.sig { margin-top: 2.2rem; }
 @media print {
   /* Key the whole rem scale off 11pt in print, so body (1rem) prints at 11pt
      and every heading/spacing follows proportionally. Screen keeps the 16px
@@ -123,6 +176,7 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
   /* Don't strand a heading at the bottom, and keep these blocks whole. */
   h1, h2, h3 { break-after: avoid; }
   blockquote, .teacher-note, li { break-inside: avoid; }
+  table.form tr, table.grid tr, table.qs tr, .lines { break-inside: avoid; }
   .wrap { max-width: none; padding: 0; }
   .backlink { display: none; }
   a { color: var(--ink); text-decoration: none; }
